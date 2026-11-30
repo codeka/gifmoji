@@ -1,14 +1,28 @@
-
 import { ActionSetting } from "./action-setting";
 
 export class ActionResult {
-  constructor(public url: string) {}
+  constructor(public url: string, public extension: string = 'gif') {}
 }
 
 export abstract class BaseAction {
   abstract execute(imageUrl: string): Promise<ActionResult>;
 
   settings: Map<string, ActionSetting> = new Map();
+
+  protected parseHexColor(hex: string, fallback = { r: 255, g: 255, b: 255 }): { r: number; g: number; b: number } {
+    if (!hex) return fallback;
+    let s = hex.trim();
+    if (s[0] === '#') s = s.slice(1);
+    if (s.length === 3) {
+      s = s.split('').map((c) => c + c).join('');
+    }
+    if (s.length !== 6) return fallback;
+    const r = parseInt(s.slice(0, 2), 16);
+    const g = parseInt(s.slice(2, 4), 16);
+    const b = parseInt(s.slice(4, 6), 16);
+    if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return fallback;
+    return { r, g, b };
+  }
 
   // Given an existing image with potentially partially-transparent pixels, convert it to
   // a format that GIF will interpret correctly by replacing transparent pixels with magenta.
@@ -43,4 +57,3 @@ export abstract class BaseAction {
   }
 
 }
-

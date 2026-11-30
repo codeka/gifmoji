@@ -46,23 +46,7 @@ export class Borderize extends BaseAction {
         img, (width / 2) - (origWidth / 2), (height / 2) - (origHeight / 2), origWidth, origHeight);
 
       // Convert every non-transparent pixel to the provided border color, keep alpha unchanged.
-      function parseHexColor(hex: string) {
-        if (!hex) return { r: 255, g: 255, b: 255 };
-        let s = hex.trim();
-        if (s[0] === '#') s = s.slice(1);
-        if (s.length === 3) {
-          // expand shorthand like 'abc' -> 'aabbcc'
-          s = s.split('').map((c) => c + c).join('');
-        }
-        if (s.length !== 6) return { r: 255, g: 255, b: 255 };
-        const r = parseInt(s.slice(0, 2), 16);
-        const g = parseInt(s.slice(2, 4), 16);
-        const b = parseInt(s.slice(4, 6), 16);
-        if (Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return { r: 255, g: 255, b: 255 };
-        return { r, g, b };
-      }
-
-      const { r: borderR, g: borderG, b: borderB } = parseHexColor(borderColor);
+      const { r: borderR, g: borderG, b: borderB } = this.parseHexColor(borderColor);
       const imgData = ctx.getImageData(0, 0, width, height);
       const data = imgData.data;
       for (let p = 0; p < data.length; p += 4) {
@@ -101,7 +85,7 @@ export class Borderize extends BaseAction {
         }, 'image/png');
       });
 
-      resolve(new ActionResult(URL.createObjectURL(blob)));
+      resolve(new ActionResult(URL.createObjectURL(blob), 'png'));
     });
   }
 

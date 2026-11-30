@@ -2,11 +2,14 @@ import { buildDownloadFilename, prepareInputImage } from './image-utils';
 
 describe('image-utils', () => {
   describe('buildDownloadFilename', () => {
-    it('appends -<style>.gif to the original base filename', () => {
+    it('appends -<style> and extension to the original base filename', () => {
       expect(buildDownloadFilename('cat.png', 'spinify')).toBe('cat-spinify.gif');
       expect(buildDownloadFilename('my.cool.emoji.webp', 'petify')).toBe('my.cool.emoji-petify.gif');
       expect(buildDownloadFilename('avatar', 'intensify')).toBe('avatar-intensify.gif');
       expect(buildDownloadFilename(undefined, 'meltify')).toBe('gifmoji-meltify.gif');
+      expect(buildDownloadFilename('cat.jpg', 'background-cleanify', 'png')).toBe(
+        'cat-background-cleanify.png'
+      );
     });
   });
 

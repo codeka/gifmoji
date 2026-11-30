@@ -93,12 +93,17 @@ function loadImage(src: string): Promise<HTMLImageElement> {
 }
 
 /**
- * Formats an output GIF filename using the original file's base name and "-<style>".
+ * Formats an output filename using the original file's base name, "-<style>", and extension.
  */
-export function buildDownloadFilename(originalName: string | undefined, style: string): string {
+export function buildDownloadFilename(
+  originalName: string | undefined,
+  style: string,
+  extension: string = 'gif'
+): string {
   const safeStyle = style || 'gifmoji';
+  const safeExt = (extension || 'gif').replace(/^\./, '');
   const rawName = (originalName || 'gifmoji').trim();
   const lastDot = rawName.lastIndexOf('.');
   const baseName = lastDot > 0 ? rawName.slice(0, lastDot) : rawName;
-  return `${baseName || 'gifmoji'}-${safeStyle}.gif`;
+  return `${baseName || 'gifmoji'}-${safeStyle}.${safeExt}`;
 }

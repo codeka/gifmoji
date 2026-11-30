@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 import { prepareInputImage } from './utils/image-utils';
 
@@ -18,6 +18,7 @@ export class StartComponent {
     'Petify',
     'Jamify',
     'Borderize',
+    'Background Cleanify',
     'Meltify',
     'Lurkify',
     'Twirlify',
@@ -68,6 +69,49 @@ export class StartComponent {
     if (files && files.length > 0) {
       this.handleFileUpload(files[0]);
     }
+  }
+
+  @HostListener('window:paste', ['$event'])
+  onPaste(event: ClipboardEvent) {
+    if (this.isProcessing) return;
+
+    const imageFile = this.extractClipboardImage(event.clipboardData);
+    if (!imageFile) {
+      if (event.clipboardData && (event.clipboardData.items.length > 0 || event.clipboardData.files.length > 0)) {
+        this.errorMessage = 'Clipboard does not contain an image. Copy an image or screenshot and press Ctrl+V.';
+      }
+      return;
+    }
+
+    event.preventDefault();
+    void this.handleFileUpload(imageFile);
+  }
+
+  private extractClipboardImage(clipboardData: DataTransfer | null): File | null {
+    if (!clipboardData) return null;
+
+    if (clipboardData.items) {
+      for (const item of Array.from(clipboardData.items)) {
+        if (item.kind === 'file' && item.type.startsWith('image/')) {
+          const file = item.getAsFile();
+          if (file) {
+            if (file.name) return file;
+            const ext = item.type.split('/')[1]?.replace('jpeg', 'jpg') || 'png';
+            return new File([file], `pasted-image.${ext}`, { type: file.type });
+          }
+        }
+      }
+    }
+
+    if (clipboardData.files) {
+      for (const file of Array.from(clipboardData.files)) {
+        if (file.type.startsWith('image/')) {
+          return file;
+        }
+      }
+    }
+
+    return null;
   }
 
   async trySampleImage() {

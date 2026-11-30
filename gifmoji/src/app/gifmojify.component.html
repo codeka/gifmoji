@@ -1,179 +1,249 @@
 @if (image) {
-<section class="studio-page">
-  <div class="studio-header">
-    <div>
-      <h1>Gifmojify Studio</h1>
-      <p class="studio-subtitle">
-        Pick an animation style, fine-tune the settings, and download your GIF.
-      </p>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn btn-secondary" [disabled]="isPreparingImage" (click)="onReplaceImage()">
-        {{ isPreparingImage ? 'Preparing…' : 'Change image' }}
-      </button>
-    </div>
-  </div>
-
-  @if (errorMessage) {
-  <div class="error-banner" role="alert">{{ errorMessage }}</div>
-  }
-
-  <div class="studio-grid">
-    <!-- Controls Panel -->
-    <div class="controls-panel card">
-      <div class="panel-section">
-        <div class="section-header">
-          <h2>Animation Style</h2>
-          <span class="pill-badge">{{ styleOptions.length }} effects</span>
-        </div>
-
-        <div class="style-grid" role="radiogroup" aria-label="Animation style">
-          @for (style of styleOptions; track style.id) {
-          <button type="button" class="style-pill" role="radio" [attr.aria-checked]="selectedStyle === style.id"
-            [class.is-active]="selectedStyle === style.id" (click)="selectStyle(style.id)">
-            {{ style.label }}
-          </button>
-          }
-        </div>
+  <section class="studio-page">
+    <div class="studio-header">
+      <div>
+        <h1>Gifmojify Studio</h1>
+        <p class="studio-subtitle">
+          Pick an animation style, fine-tune the settings, and download your result.
+        </p>
       </div>
-
-      <div class="panel-divider"></div>
-
-      <div class="panel-section">
-        <div class="section-header">
-          <h2>Settings</h2>
-        </div>
-
-        <div class="settings-list">
-          @for (item of action?.settings | keyvalue: originalOrder; track item.key) {
-          <div class="setting-item">
-            @if (item.value.type === 'checkbox') {
-            <label class="toggle-row" [for]="item.key">
-              <span class="setting-label">{{ item.value.name }}</span>
-              <span class="switch">
-                <input type="checkbox" [id]="item.key" [(ngModel)]="item.value.value" />
-                <span class="switch-slider" aria-hidden="true"></span>
-              </span>
-            </label>
-            } @else {
-            <label class="setting-label" [for]="item.key">{{ item.value.name }}</label>
-            <div class="input-row">
-              <input class="text-input" [type]="item.value.type" [id]="item.key" [(ngModel)]="item.value.value"
-                [attr.step]="item.value.type === 'number' ? item.value.steps : null" />
-              @if (item.key === 'borderColor') {
-              <input type="color" class="color-swatch" aria-label="Pick border color" [(ngModel)]="item.value.value" />
-              }
-            </div>
-            }
-
-            @if (item.value.description) {
-            <p class="setting-desc">{{ item.value.description }}</p>
-            }
-          </div>
-          }
-        </div>
-
-        <button type="button" class="btn btn-secondary regenerate-btn" [disabled]="isGenerating || isPreparingImage"
-          (click)="refresh()">
-          @if (isGenerating) {
-          <span class="btn-spinner" aria-hidden="true"></span>
-          Rendering GIF&hellip;
-          } @else {
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-            <path d="M21 3v5h-5" />
-          </svg>
-          Regenerate
-          }
+      <div class="header-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          [disabled]="isPreparingImage"
+          (click)="onReplaceImage()">
+          {{ isPreparingImage ? 'Preparing…' : 'Change image' }}
         </button>
       </div>
     </div>
 
-    <!-- Sticky Preview Stage -->
-    <aside class="preview-panel">
-      <div class="preview-card card">
-        <div class="preview-header">
-          <h2>Output GIF</h2>
-          @if (renderedStyle) {
-          <span class="pill-badge">{{ renderedStyle }}</span>
-          }
-        </div>
+    @if (errorMessage) {
+      <div class="error-banner" role="alert">{{ errorMessage }}</div>
+    }
 
-        <div class="preview-stage checkerboard" [class.is-loading]="isGenerating">
-          @if (gifUrl) {
-          <img [src]="gifUrl" alt="Generated animated GIF" class="preview-img" />
-          }
-          @if (isGenerating) {
-          <div class="loading-overlay" role="status" aria-live="polite">
-            <span class="spinner"></span>
-            <span>Generating GIF&hellip;</span>
+    <div class="studio-grid">
+      <!-- Controls Panel -->
+      <div class="controls-panel card">
+        <div class="panel-section">
+          <div class="section-header">
+            <h2>Style</h2>
+            <span class="pill-badge">{{ styleOptions.length }} effects</span>
           </div>
-          }
-        </div>
 
-        <div class="download-area">
-          @if (gifUrl) {
-          <a class="btn btn-primary download-btn" [href]="gifUrl" [attr.download]="downloadFilename">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            Download GIF
-          </a>
-          <p class="filename-hint truncate" [title]="downloadFilename">
-            Saves as <code>{{ downloadFilename }}</code>
-          </p>
-          } @else {
-          <button type="button" class="btn btn-primary download-btn" disabled>
-            Preparing GIF&hellip;
-          </button>
-          }
-        </div>
-      </div>
-
-      <div class="original-card card">
-        <div class="original-thumb checkerboard">
-          <img [src]="imageUrl" alt="Original uploaded image" />
-        </div>
-        <div class="original-meta">
-          <div class="original-title truncate" [title]="image.name">{{ image.name }}</div>
-          @if (preparedMeta) {
-          <div class="original-dims">
-            {{ preparedMeta.width }} &times; {{ preparedMeta.height }} px
-            @if (preparedMeta.wasResized) {
-            <span class="resized-badge">
-              Resized from {{ preparedMeta.originalWidth }}&times;{{ preparedMeta.originalHeight }}
-            </span>
+          <div class="style-grid" role="radiogroup" aria-label="Animation style">
+            @for (style of styleOptions; track style.id) {
+              <button
+                type="button"
+                class="style-pill"
+                role="radio"
+                [attr.aria-checked]="selectedStyle === style.id"
+                [class.is-active]="selectedStyle === style.id"
+                (click)="selectStyle(style.id)">
+                {{ style.label }}
+              </button>
             }
           </div>
-          }
+        </div>
+
+        <div class="panel-divider"></div>
+
+        <div class="panel-section">
+          <div class="section-header">
+            <h2>Settings</h2>
+            @if (isBackgroundCleanify && backgroundCleanifyAction?.detectedColorHex; as detectedHex) {
+              <span class="pill-badge detected-color-pill">
+                <span class="detected-swatch" [style.background]="detectedHex"></span>
+                Detected {{ detectedHex }}
+              </span>
+            }
+          </div>
+
+          <div class="settings-list">
+            @for (item of action?.settings | keyvalue: originalOrder; track item.key) {
+              <div class="setting-item">
+                @if (item.value.type === 'checkbox') {
+                  <label class="toggle-row" [for]="item.key">
+                    <span class="setting-label">{{ item.value.name }}</span>
+                    <span class="switch">
+                      <input
+                        type="checkbox"
+                        [id]="item.key"
+                        [(ngModel)]="item.value.value"
+                        (ngModelChange)="onSettingChange(item.key)" />
+                      <span class="switch-slider" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                } @else {
+                  <label class="setting-label" [for]="item.key">{{ item.value.name }}</label>
+                  <div class="input-row">
+                    <input
+                      class="text-input"
+                      [type]="item.value.type"
+                      [id]="item.key"
+                      [(ngModel)]="item.value.value"
+                      (ngModelChange)="onSettingChange(item.key)"
+                      [attr.step]="item.value.type === 'number' ? item.value.steps : null" />
+                    @if (item.key === 'borderColor' || item.key === 'backgroundColor') {
+                      <input
+                        type="color"
+                        class="color-swatch"
+                        [attr.aria-label]="'Pick ' + item.value.name"
+                        [(ngModel)]="item.value.value"
+                        (ngModelChange)="onSettingChange(item.key)" />
+                    }
+                  </div>
+                }
+
+                @if (item.value.description) {
+                  <p class="setting-desc">{{ item.value.description }}</p>
+                }
+              </div>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="btn btn-secondary regenerate-btn"
+            [disabled]="isGenerating || isPreparingImage"
+            (click)="refresh()">
+            @if (isGenerating) {
+              <span class="btn-spinner" aria-hidden="true"></span>
+              Rendering {{ outputFormatLabel }}&hellip;
+            } @else {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+              Regenerate
+            }
+          </button>
         </div>
       </div>
-    </aside>
-  </div>
-</section>
+
+      <!-- Sticky Preview Stage -->
+      <aside class="preview-panel">
+        <div class="preview-card card">
+          <div class="preview-header">
+            <h2>Output {{ outputFormatLabel }}</h2>
+            @if (renderedStyle) {
+              <span class="pill-badge">{{ renderedStyle }}</span>
+            }
+          </div>
+
+          <div class="preview-stage checkerboard" [class.is-loading]="isGenerating">
+            @if (gifUrl) {
+              <img
+                [src]="gifUrl"
+                alt="Generated output image"
+                class="preview-img"
+                [class.is-pickable]="isBackgroundCleanify"
+                [title]="isBackgroundCleanify ? 'Click an enclosed background pixel to flood-fill from it' : ''"
+                (click)="onPreviewImageClick($event)" />
+            }
+            @if (isGenerating) {
+              <div class="loading-overlay" role="status" aria-live="polite">
+                <span class="spinner"></span>
+                <span>Generating {{ outputFormatLabel }}&hellip;</span>
+              </div>
+            }
+          </div>
+
+          @if (isBackgroundCleanify) {
+            <div class="seed-toolbar">
+              <span class="seed-hint">
+                @if (backgroundCleanifyAction?.extraSeeds?.length; as count) {
+                  {{ count }} clicked fill{{ count === 1 ? '' : 's' }} applied
+                } @else {
+                  Click any pixel above to sample its color &amp; flood-fill from there
+                }
+              </span>
+              @if (backgroundCleanifyAction?.extraSeeds?.length) {
+                <div class="seed-actions">
+                  <button type="button" class="btn btn-ghost btn-xs" (click)="undoExtraSeed()">Undo</button>
+                  <button type="button" class="btn btn-ghost btn-xs" (click)="clearExtraSeeds()">Clear</button>
+                </div>
+              }
+            </div>
+          }
+
+          <div class="download-area">
+            @if (gifUrl) {
+              <div class="output-actions">
+                <a
+                  class="btn btn-primary download-btn"
+                  [href]="gifUrl"
+                  [attr.download]="downloadFilename">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download {{ outputFormatLabel }}
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  [disabled]="isGenerating || isPreparingImage"
+                  title="Use this output as your new input image to chain effects"
+                  (click)="useOutputAsInput()">
+                  Use as input
+                </button>
+              </div>
+              <p class="filename-hint truncate" [title]="downloadFilename">
+                Saves as <code>{{ downloadFilename }}</code>
+              </p>
+            } @else {
+              <button type="button" class="btn btn-primary download-btn" disabled>
+                Preparing&hellip;
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="original-card card">
+          <div class="original-thumb checkerboard">
+            <img [src]="imageUrl" alt="Original uploaded image" />
+          </div>
+          <div class="original-meta">
+            <div class="original-title truncate" [title]="image.name">{{ image.name }}</div>
+            @if (preparedMeta) {
+              <div class="original-dims">
+                {{ preparedMeta.width }} &times; {{ preparedMeta.height }} px
+                @if (preparedMeta.wasResized) {
+                  <span class="resized-badge">
+                    Resized from {{ preparedMeta.originalWidth }}&times;{{ preparedMeta.originalHeight }}
+                  </span>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
 } @else {
-<section class="empty-state-page">
-  <div class="empty-card card">
-    <div class="icon-badge" aria-hidden="true">
-      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-        <circle cx="8.5" cy="8.5" r="1.5" />
-        <polyline points="21 15 16 10 5 21" />
-      </svg>
+  <section class="empty-state-page">
+    <div class="empty-card card">
+      <div class="icon-badge" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+          <circle cx="8.5" cy="8.5" r="1.5" />
+          <polyline points="21 15 16 10 5 21" />
+        </svg>
+      </div>
+      <h1>No image selected</h1>
+      <p>Upload an image to start creating an animated GIF.</p>
+      <div class="empty-actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="isPreparingImage"
+          (click)="onReplaceImage()">
+          {{ isPreparingImage ? 'Preparing…' : 'Choose an image' }}
+        </button>
+        <a routerLink="/" class="btn btn-secondary">Back to home</a>
+      </div>
     </div>
-    <h1>No image selected</h1>
-    <p>Upload an image to start creating an animated GIF.</p>
-    <div class="empty-actions">
-      <button type="button" class="btn btn-primary" [disabled]="isPreparingImage" (click)="onReplaceImage()">
-        {{ isPreparingImage ? 'Preparing…' : 'Choose an image' }}
-      </button>
-      <a routerLink="/" class="btn btn-secondary">Back to home</a>
-    </div>
-  </div>
-</section>
+  </section>
 }

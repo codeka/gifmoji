@@ -128,17 +128,6 @@ h2 {
   gap: 0.5rem;
 }
 
-.color-swatch {
-  width: 38px;
-  height: 38px;
-  padding: 2px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-input);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
 .toggle-row {
   display: flex;
   align-items: center;
@@ -197,28 +186,45 @@ h2 {
   transition: opacity 0.15s ease;
 }
 
+.preview-img.is-pickable {
+  cursor: crosshair;
+}
+
+.detected-color-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.detected-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+}
+
+.seed-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.seed-actions,
+.output-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.output-actions .download-btn {
+  flex: 1;
+}
+
 .preview-stage.is-loading .preview-img {
   opacity: 0.4;
-}
-
-.loading-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  background: rgba(15, 23, 42, 0.28);
-  backdrop-filter: blur(2px);
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.loading-overlay .spinner {
-  border-color: rgba(255, 255, 255, 0.35);
-  border-top-color: #ffffff;
 }
 
 .download-area {

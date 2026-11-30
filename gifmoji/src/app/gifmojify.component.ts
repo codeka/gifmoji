@@ -3,10 +3,11 @@ import { Router, RouterLink } from '@angular/router';
 import { CommonModule, KeyValue } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
-import { BaseAction } from './actions/base-action';
+import { ActionResult, BaseAction } from './actions/base-action';
 import { Spinify } from './actions/spinify';
 import { Intensify } from './actions/intensify';
 import { Borderize } from './actions/borderize';
+import { BackgroundCleanify } from './actions/background-cleanify';
 import { Petify } from './actions/petify';
 import { Jamify } from './actions/jamify';
 import { OldManYellify } from './actions/old-man-yellify';
@@ -44,6 +45,7 @@ export class GifmojifyComponent {
     { id: 'petify', label: 'Petify' },
     { id: 'jamify', label: 'Jamify' },
     { id: 'borderize', label: 'Borderize' },
+    { id: 'background-cleanify', label: 'Background Cleanify' },
     { id: 'meltify', label: 'Meltify' },
     { id: 'lurkify', label: 'Lurkify' },
     { id: 'twirlify', label: 'Twirlify' },
@@ -55,6 +57,7 @@ export class GifmojifyComponent {
   selectedStyle = 'intensify';
   currentStyle = '';
   renderedStyle = '';
+  renderedExtension = 'gif';
 
   // Cache the object URL so it doesn't change on every CD cycle.
   imageUrl = '';
@@ -87,10 +90,23 @@ export class GifmojifyComponent {
     }
   }
 
+  get backgroundCleanifyAction(): BackgroundCleanify | null {
+    return this.action instanceof BackgroundCleanify ? this.action : null;
+  }
+
+  get isBackgroundCleanify(): boolean {
+    return this.selectedStyle === 'background-cleanify' && this.action instanceof BackgroundCleanify;
+  }
+
+  get outputFormatLabel(): string {
+    return this.renderedExtension.toUpperCase();
+  }
+
   get downloadFilename(): string {
     return buildDownloadFilename(
       this.image?.name,
-      this.renderedStyle || this.currentStyle || this.selectedStyle
+      this.renderedStyle || this.currentStyle || this.selectedStyle,
+      this.renderedExtension
     );
   }
 
@@ -100,6 +116,72 @@ export class GifmojifyComponent {
     }
     this.selectedStyle = styleId;
     this.refresh();
+  }
+
+  onSettingChange(key: string) {
+    const bgAction = this.backgroundCleanifyAction;
+    if (!bgAction) return;
+
+    if (key === 'backgroundColor') {
+      const autoDetect = bgAction.settings.get('autoDetect');
+      if (autoDetect) {
+        autoDetect.value = false;
+      }
+      bgAction.detectedColorHex = null;
+      bgAction.markBaseDirty();
+    } else if (key === 'autoDetect') {
+      bgAction.markBaseDirty();
+    }
+  }
+
+  onPreviewImageClick(event: MouseEvent) {
+    const bgAction = this.backgroundCleanifyAction;
+    if (!bgAction || !this.isBackgroundCleanify || this.isGenerating || !this.imageUrl) return;
+
+    const img = event.currentTarget as HTMLImageElement;
+    const rect = img.getBoundingClientRect();
+    if (!rect.width || !rect.height || !img.naturalWidth || !img.naturalHeight) return;
+
+    const x = Math.floor(((event.clientX - rect.left) / rect.width) * img.naturalWidth);
+    const y = Math.floor(((event.clientY - rect.top) / rect.height) * img.naturalHeight);
+    const clampedX = Math.max(0, Math.min(img.naturalWidth - 1, x));
+    const clampedY = Math.max(0, Math.min(img.naturalHeight - 1, y));
+
+    this.runActionTask(() => bgAction.cleanFromPixel(this.imageUrl, clampedX, clampedY));
+  }
+
+  undoExtraSeed() {
+    if (this.backgroundCleanifyAction?.undoSeed()) {
+      this.refresh();
+    }
+  }
+
+  clearExtraSeeds() {
+    const bgAction = this.backgroundCleanifyAction;
+    if (bgAction && bgAction.extraSeeds.length > 0) {
+      bgAction.clearSeeds();
+      this.refresh();
+    }
+  }
+
+  async useOutputAsInput() {
+    if (!this.gifUrl || this.isGenerating || this.isPreparingImage) return;
+
+    try {
+      const response = await fetch(this.gifUrl);
+      const blob = await response.blob();
+      const rawName = this.image?.name || 'gifmoji';
+      const lastDot = rawName.lastIndexOf('.');
+      const baseName = lastDot > 0 ? rawName.slice(0, lastDot) : rawName;
+      const mimeType = this.renderedExtension === 'png' ? 'image/png' : 'image/gif';
+      const nextFile = new File([blob], `${baseName}.${this.renderedExtension}`, {
+        type: blob.type || mimeType,
+      });
+      await this.loadAndPrepareFile(nextFile);
+    } catch (err) {
+      this.errorMessage =
+        err instanceof Error ? err.message : 'Unable to use output as input.';
+    }
   }
 
   onReplaceImage() {
@@ -144,6 +226,7 @@ export class GifmojifyComponent {
         // ignore revoke errors
       }
     }
+    this.backgroundCleanifyAction?.clearSeeds();
     this.preparedMeta = prepared;
     this.image = prepared.file;
     this.imageUrl = URL.createObjectURL(prepared.file);
@@ -158,16 +241,21 @@ export class GifmojifyComponent {
       this.currentStyle = this.selectedStyle;
     }
 
-    if (!this.action) return;
+    const activeAction = this.action;
+    if (!activeAction) return;
 
+    this.runActionTask(() => activeAction.execute(this.imageUrl));
+  }
+
+  private runActionTask(task: () => Promise<ActionResult | null>) {
     const requestId = ++this.renderSeq;
     const styleAtRequest = this.currentStyle;
     this.isGenerating = true;
     this.errorMessage = '';
 
-    this.action
-      .execute(this.imageUrl)
+    task()
       .then((result) => {
+        if (!result) return;
         if (requestId !== this.renderSeq) {
           try {
             URL.revokeObjectURL(result.url);
@@ -182,11 +270,12 @@ export class GifmojifyComponent {
         this.gifObjectUrl = result.url;
         this.gifUrl = this.gifObjectUrl;
         this.renderedStyle = styleAtRequest;
+        this.renderedExtension = result.extension || 'gif';
       })
       .catch((err) => {
         if (requestId === this.renderSeq) {
           this.errorMessage =
-            err instanceof Error ? err.message : 'Failed to generate GIF.';
+            err instanceof Error ? err.message : 'Failed to generate image.';
         }
       })
       .finally(() => {
@@ -205,6 +294,8 @@ export class GifmojifyComponent {
         return new Intensify();
       case 'borderize':
         return new Borderize();
+      case 'background-cleanify':
+        return new BackgroundCleanify();
       case 'petify':
         return new Petify();
       case 'jamify':
