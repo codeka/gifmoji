@@ -10,6 +10,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 export class AppComponent {
   title = 'Gifmoji';
   darkMode = false;
+  readonly currentYear = new Date().getFullYear();
 
   toggleDarkMode() {
     this.darkMode = !this.darkMode;

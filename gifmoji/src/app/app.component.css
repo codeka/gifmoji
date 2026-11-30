@@ -58,8 +58,32 @@
   flex-direction: column;
 }
 
+.app-footer {
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-page);
+}
+
+.footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.875rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.footer-link:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 480px) {
-  .navbar-inner {
+  .navbar-inner,
+  .footer-inner {
     padding: 0.625rem 1rem;
   }
 
