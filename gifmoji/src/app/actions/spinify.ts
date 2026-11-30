@@ -3,15 +3,18 @@ import { ActionResult, BaseAction } from "./base-action";
 import { ActionSetting } from "./action-setting";
 
 export class Spinify extends BaseAction {
+  override readonly description =
+    'Rotates your image smoothly in a continuous 360-degree loop.';
+
   override settings = new Map<string, ActionSetting>([
-    ["zoom", new ActionSetting('Zoom', 'number', 1.2)],
-    ["reverse", new ActionSetting('Reverse', 'checkbox', false)],
-    ["intensity", new ActionSetting('Intensity', 'number', 5.0)],
-    ["numFrames", new ActionSetting('Number of Frames', 'number', 21)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40)],
-    ["blurFrames", new ActionSetting('Blur Frames', 'number', 0)],
-    ["blurAmount", new ActionSetting('Blur Amount', 'number', 0.3)],
-    ["blurLength", new ActionSetting('Blur Length', 'number', 0.5)],
+    ["zoom", new ActionSetting('Zoom', 'number', 1.2, 'Scales the canvas relative to the image so corners do not clip while spinning.')],
+    ["reverse", new ActionSetting('Reverse', 'checkbox', false, 'Spins counter-clockwise instead of clockwise.')],
+    ["intensity", new ActionSetting('Intensity', 'number', 5.0, 'Unused in Spinify (kept for compatibility).')],
+    ["numFrames", new ActionSetting('Number of Frames', 'number', 21, 'Number of frames used to complete one full rotation.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40, 'Delay between frames in milliseconds (lower values spin faster).')],
+    ["blurFrames", new ActionSetting('Blur Frames', 'number', 0, 'Number of rotational motion-blur ghost frames drawn behind each step.')],
+    ["blurAmount", new ActionSetting('Blur Amount', 'number', 0.3, 'Opacity strength of the rotational blur trails (0 to 1).')],
+    ["blurLength", new ActionSetting('Blur Length', 'number', 0.5, 'Fraction of the angle step covered by the motion-blur trail (0 to 1).')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

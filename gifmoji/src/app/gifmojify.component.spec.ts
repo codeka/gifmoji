@@ -29,4 +29,23 @@ describe('GifmojifyComponent', () => {
     expect(bgAction.settings.get('autoDetect')?.value).toBeFalse();
     expect(bgAction.detectedColorHex).toBeNull();
   });
+
+  it('provides non-empty descriptions for every effect and every setting', () => {
+    const fixture = TestBed.createComponent(GifmojifyComponent);
+    const component = fixture.componentInstance;
+
+    for (const style of component.styles) {
+      const action = (component as any).createAction(style);
+      expect(action).withContext(`action for ${style}`).toBeTruthy();
+      expect(action.description.trim().length)
+        .withContext(`description for ${style}`)
+        .toBeGreaterThan(0);
+
+      for (const [key, setting] of action.settings.entries()) {
+        expect(setting.description.trim().length)
+          .withContext(`setting description for ${style}.${key}`)
+          .toBeGreaterThan(0);
+      }
+    }
+  });
 });

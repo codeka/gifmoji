@@ -5,6 +5,8 @@ export class ActionResult {
 }
 
 export abstract class BaseAction {
+  readonly description: string = '';
+
   abstract execute(imageUrl: string): Promise<ActionResult>;
 
   settings: Map<string, ActionSetting> = new Map();

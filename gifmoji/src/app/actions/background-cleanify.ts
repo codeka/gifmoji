@@ -339,6 +339,9 @@ function clampByte(v: number): number {
 }
 
 export class BackgroundCleanify extends BaseAction {
+  override readonly description =
+    'Detects and clears solid backgrounds for transparent stickers, with click-to-fill for enclosed pockets (exports PNG).';
+
   override settings = new Map<string, ActionSetting>([
     [
       'autoDetect',

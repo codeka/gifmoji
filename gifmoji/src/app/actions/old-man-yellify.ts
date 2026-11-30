@@ -5,18 +5,19 @@ import { ActionSetting } from "./action-setting";
 import { parseGIF, decompressFrames, ParsedFrame } from 'gifuct-js'
 
 export class OldManYellify extends BaseAction {
+  override readonly description =
+    'Places your image into the classic "Old Man Yells at Cloud" newspaper meme.';
+
   override settings = new Map<string, ActionSetting>([
     ["animated", new ActionSetting(
       'Animated',
       'checkbox',
       false,
-      'Check this if the input image is an animated GIF. ' +
-      'If unchecked, only the first frame will be used. ' +
-      'Ideal if the input has an integer multiple of 42 frames (e.g. 7, 14, 21, 42, etc)')],
-    ["zoom", new ActionSetting('Zoom', 'number', 2)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40)],
-    ["frameSkip", new ActionSetting('Frame Skip', 'number', 2)],
-    ["inputShrink", new ActionSetting('Input Shrink', 'number', 0.6)],
+      'Uses all frames if the input is an animated GIF (works best with multiples of 42 frames); otherwise uses only the first frame.')],
+    ["zoom", new ActionSetting('Zoom', 'number', 2, 'Output scale multiplier applied to the meme template.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40, 'Delay between frames in milliseconds.')],
+    ["frameSkip", new ActionSetting('Frame Skip', 'number', 2, 'Template frames to advance per output frame (higher values speed up and shrink the GIF).')],
+    ["inputShrink", new ActionSetting('Input Shrink', 'number', 0.6, 'Scales your uploaded image relative to the cloud region (0 to 1).')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

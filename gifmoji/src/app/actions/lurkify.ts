@@ -3,12 +3,15 @@ import { ActionSetting } from "./action-setting";
 import { ActionResult, BaseAction } from "./base-action";
 
 export class Lurkify extends BaseAction {
+  override readonly description =
+    'Peeks your image back and forth from behind a brick wall.';
+
   override settings = new Map<string, ActionSetting>([
-    ["zoom", new ActionSetting('Zoom', 'number', 0.7)],
-    ["numFrames", new ActionSetting('Number of Frames', 'number', 30)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 30)],
-    ["angle", new ActionSetting('Angle', 'number', 30.0)],
-    ["lurkFrames", new ActionSetting('Lurk Frames', 'number', 8)],
+    ["zoom", new ActionSetting('Zoom', 'number', 0.7, 'Scales your image relative to the brick wall canvas size.')],
+    ["numFrames", new ActionSetting('Number of Frames', 'number', 30, 'Total frames in the peek-out and hide-back loop.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 30, 'Delay between frames in milliseconds.')],
+    ["angle", new ActionSetting('Angle', 'number', 30.0, 'Tilt angle in degrees applied to your peeking image.')],
+    ["lurkFrames", new ActionSetting('Lurk Frames', 'number', 8, 'Number of frames the image pauses while peeking out and hiding.')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

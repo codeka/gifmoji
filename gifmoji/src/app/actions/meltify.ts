@@ -3,9 +3,12 @@ import { ActionResult, BaseAction } from "./base-action";
 import { ActionSetting } from "./action-setting";
 
 export class Meltify extends BaseAction {
+  override readonly description =
+    'Melts your image downward from top to bottom into colorful animated drips and a puddle.';
+
   override settings = new Map<string, ActionSetting>([
-    ["numFrames", new ActionSetting('Number of Frames', 'number', 14)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40)],
+    ["numFrames", new ActionSetting('Number of Frames', 'number', 14, 'Number of frames for the melting animation before the brief end pause.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40, 'Delay between frames in milliseconds.')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

@@ -13,13 +13,16 @@ class Point2D {
 }
 
 export class Intensify extends BaseAction {
+  override readonly description =
+    'Shakes your image rapidly in random directions for a high-energy vibrating GIF.';
+
   override settings = new Map<string, ActionSetting>([
-    ["intensity", new ActionSetting('Intensity', 'number', 5.0)],
-    ["numFrames", new ActionSetting('Number of Frames', 'number', 24)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40)],
-    ["blurFrames", new ActionSetting('Blur Frames', 'number', 0)],
-    ["blurAmount", new ActionSetting('Blur Amount', 'number', 0.3)],
-    ["blurLength", new ActionSetting('Blur Length', 'number', 0.5)],
+    ["intensity", new ActionSetting('Intensity', 'number', 5.0, 'Controls how far the image shakes on each frame.')],
+    ["numFrames", new ActionSetting('Number of Frames', 'number', 24, 'Total number of animation frames in the looping GIF.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40, 'Delay between frames in milliseconds (lower values animate faster).')],
+    ["blurFrames", new ActionSetting('Blur Frames', 'number', 0, 'Number of motion-blur ghost frames drawn behind each frame.')],
+    ["blurAmount", new ActionSetting('Blur Amount', 'number', 0.3, 'Opacity strength of the motion-blur trails (0 to 1).')],
+    ["blurLength", new ActionSetting('Blur Length', 'number', 0.5, 'How far back toward the previous frame the blur trail stretches (0 to 1).')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

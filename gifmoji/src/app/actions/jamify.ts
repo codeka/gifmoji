@@ -3,12 +3,15 @@ import { ActionSetting } from "./action-setting";
 import { ActionResult, BaseAction } from "./base-action";
 
 export class Jamify extends BaseAction {
+  override readonly description =
+    'Bounces your image side-to-side to the beat like a dancing party emoji.';
+
   override settings = new Map<string, ActionSetting>([
-    ["zoom", new ActionSetting('Zoom', 'number', 1.2)],
-    ["numFrames", new ActionSetting('Number of Frames', 'number', 24)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 30)],
-    ["bounceAmount", new ActionSetting('Bounce Amount', 'number', 0.2)],
-    ["sidewaysMovement", new ActionSetting('Sideways Movement', 'number', 0.3)],
+    ["zoom", new ActionSetting('Zoom', 'number', 1.2, 'Canvas size multiplier leaving room for vertical bounce movement.')],
+    ["numFrames", new ActionSetting('Number of Frames', 'number', 24, 'Total number of frames per bounce-and-flip cycle.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 30, 'Delay between frames in milliseconds (lower values jam faster).')],
+    ["bounceAmount", new ActionSetting('Bounce Amount', 'number', 0.2, 'Vertical bounce height as a fraction of the canvas height.')],
+    ["sidewaysMovement", new ActionSetting('Sideways Movement', 'number', 0.3, 'Horizontal offset factor applied during each bounce.')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

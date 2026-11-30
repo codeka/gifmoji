@@ -12,10 +12,13 @@ class Point2D {
 }
 
 export class Borderize extends BaseAction {
+  override readonly description =
+    'Draws a solid sticker-style outline around opaque areas of a transparent image (exports PNG).';
+
   override settings = new Map<string, ActionSetting>([
-    ["zoom", new ActionSetting('Zoom', 'number', 1.0)],
-    ["borderSize", new ActionSetting('Border Size', 'number', 5.0)],
-    ["borderColor", new ActionSetting('Border Color', 'text', '#FFFFFF')],
+    ["zoom", new ActionSetting('Zoom', 'number', 1.0, 'Additional scale factor applied on top of the border padding.')],
+    ["borderSize", new ActionSetting('Border Size', 'number', 5.0, 'Thickness of the outer sticker outline in pixels.')],
+    ["borderColor", new ActionSetting('Border Color', 'text', '#FFFFFF', 'Hex color used to draw the outline around non-transparent pixels.')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

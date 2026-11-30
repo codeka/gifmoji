@@ -12,20 +12,6 @@ export class StartComponent {
   isProcessing = false;
   errorMessage = '';
 
-  readonly effectHighlights = [
-    'Spinify',
-    'Intensify',
-    'Petify',
-    'Jamify',
-    'Borderize',
-    'Background Cleanify',
-    'Meltify',
-    'Lurkify',
-    'Twirlify',
-    'Kungfuize',
-    'Old Man Yellify',
-  ];
-
   constructor(private router: Router) {}
 
   onFileSelect() {

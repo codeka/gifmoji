@@ -3,10 +3,13 @@ import { ActionResult, BaseAction } from "./base-action";
 import { ActionSetting } from "./action-setting";
 
 export class Twirlify extends BaseAction {
+  override readonly description =
+    'Spins your image horizontally like a 3D flipping coin.';
+
   override settings = new Map<string, ActionSetting>([
-    ["reverse", new ActionSetting('Reverse', 'checkbox', false)],
-    ["numFrames", new ActionSetting('Number of Frames', 'number', 21)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40)],
+    ["reverse", new ActionSetting('Reverse', 'checkbox', false, 'Reverses the horizontal 3D spin direction.')],
+    ["numFrames", new ActionSetting('Number of Frames', 'number', 21, 'Number of frames per full 360-degree flip.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40, 'Delay between frames in milliseconds.')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

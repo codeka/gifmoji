@@ -40,12 +40,12 @@ export class GifmojifyComponent {
   action: BaseAction | null = null;
 
   readonly styleOptions: StyleOption[] = [
+    { id: 'background-cleanify', label: 'Background Cleanify' },
+    { id: 'borderize', label: 'Borderize' },
     { id: 'intensify', label: 'Intensify' },
     { id: 'spinify', label: 'Spinify' },
     { id: 'petify', label: 'Petify' },
     { id: 'jamify', label: 'Jamify' },
-    { id: 'borderize', label: 'Borderize' },
-    { id: 'background-cleanify', label: 'Background Cleanify' },
     { id: 'meltify', label: 'Meltify' },
     { id: 'lurkify', label: 'Lurkify' },
     { id: 'twirlify', label: 'Twirlify' },
@@ -54,7 +54,7 @@ export class GifmojifyComponent {
   ];
 
   styles = this.styleOptions.map((option) => option.id);
-  selectedStyle = 'intensify';
+  selectedStyle = 'spinify';
   currentStyle = '';
   renderedStyle = '';
   renderedExtension = 'gif';

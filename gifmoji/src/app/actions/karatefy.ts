@@ -3,10 +3,13 @@ import { ActionResult, BaseAction } from "./base-action";
 import { ActionSetting } from "./action-setting";
 
 export class Karatefy extends BaseAction {
+  override readonly description =
+    'Launches your image into a dramatic looping kung-fu punch and kick combo.';
+
   override settings = new Map<string, ActionSetting>([
-    ["reverse", new ActionSetting('Reverse', 'checkbox', false)],
-    ["numFrames", new ActionSetting('Number of Frames', 'number', 15)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 20)],
+    ["reverse", new ActionSetting('Reverse', 'checkbox', false, 'Plays the kung-fu punch and kick sequence in reverse.')],
+    ["numFrames", new ActionSetting('Number of Frames', 'number', 15, 'Number of frames sampled across the kung-fu pose sequence.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 20, 'Delay between frames in milliseconds.')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {

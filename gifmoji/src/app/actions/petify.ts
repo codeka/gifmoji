@@ -9,11 +9,14 @@ const baseImageShrinkAmount = 0.5;
 const baseImageFlareAmount = 1.1;
 
 export class Petify extends BaseAction {
+  override readonly description =
+    'Adds an animated patting hand on top while gently squishing your image.';
+
   override settings = new Map<string, ActionSetting>([
-    ["zoom", new ActionSetting('Zoom', 'number', 2)],
-    ["mirror", new ActionSetting('Mirror', 'checkbox', false)],
-    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40)],
-    ["squishAmount", new ActionSetting('Squish Amount', 'number', 0.4)],
+    ["zoom", new ActionSetting('Zoom', 'number', 2, 'Output scale multiplier applied to the base pet-pet template size.')],
+    ["mirror", new ActionSetting('Mirror', 'checkbox', false, 'Flips the patting hand horizontally to pet from the opposite side.')],
+    ["frameDelay", new ActionSetting('Frame Delay', 'number', 40, 'Delay between frames in milliseconds (lower values pet faster).')],
+    ["squishAmount", new ActionSetting('Squish Amount', 'number', 0.4, 'Controls how much the image squishes and widens on each pat.')],
   ]);
 
   override execute(imageUrl: string): Promise<ActionResult> {
