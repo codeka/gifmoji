@@ -1,9 +1,58 @@
-<main class="main">
-  <div class="title">
-    <img src="pinwheel.png" width="512" height="512" alt="Gifmoji Logo" class="logo" />
-    <h1>Gifmoji</h1>
+<section class="start-page">
+  <div class="hero">
+    <div class="hero-title-row">
+      <img src="pinwheel.png" width="80" height="80" alt="Gifmoji Logo" class="hero-logo" />
+      <h1>Gifmoji</h1>
+    </div>
+    <p class="hero-subtitle">
+      Turn any image or emoji into an animated GIF in seconds — ideal for Discord, Slack, and chats.
+    </p>
+    <p class="hero-badge">
+      Runs 100% locally in your browser
+    </p>
   </div>
-  <div class="click-or-drop" (click)="onFileSelect()" (dragover)="onDragOver($event)" (drop)="onDrop($event)">
-    <p>Drop an image or click to select a file</p>
+
+  <div class="dropzone card" [class.is-dragging]="isDragging" [class.is-processing]="isProcessing" role="button"
+    tabindex="0" aria-label="Upload an image by clicking or dropping a file" (click)="onFileSelect()"
+    (keydown)="onKeyDown($event)" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)"
+    (drop)="onDrop($event)">
+
+    <div class="dropzone-icon" aria-hidden="true">
+      @if (isProcessing) {
+      <span class="spinner"></span>
+      } @else {
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" y1="3" x2="12" y2="15" />
+      </svg>
+      }
+    </div>
+
+    @if (isProcessing) {
+    <p class="dropzone-title">Preparing your image&hellip;</p>
+    <p class="dropzone-hint">Resizing if larger than 1024&times;1024</p>
+    } @else {
+    <p class="dropzone-title">Drop an image here, or <span class="browse-link">browse files</span></p>
+    <p class="dropzone-hint">PNG, JPG, WebP, or GIF &middot; Transparency supported</p>
+    }
   </div>
-</main>
+
+  @if (errorMessage) {
+  <div class="error-banner" role="alert">{{ errorMessage }}</div>
+  }
+
+  <div class="sample-row">
+    <span class="sample-label">No image handy?</span>
+    <button type="button" class="btn btn-secondary btn-sm" [disabled]="isProcessing" (click)="trySampleImage()">
+      Try with sample pinwheel
+    </button>
+  </div>
+
+  <div class="effects-preview" aria-label="Available animation styles">
+    @for (effect of effectHighlights; track effect) {
+    <span class="effect-tag">{{ effect }}</span>
+    }
+  </div>
+</section>

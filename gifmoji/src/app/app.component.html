@@ -1,7 +1,34 @@
-<div class="dark-mode-toggle">
-		<label>
-			Dark mode
-			<input type="checkbox" [(ngModel)]="darkMode" (change)="toggleDarkMode()" />
-		</label>
+<div class="app-layout">
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a routerLink="/" class="brand" aria-label="Gifmoji home">
+        <img src="pinwheel.png" width="32" height="32" alt="" class="brand-logo" />
+        <span class="brand-name">Gifmoji</span>
+      </a>
+
+      <button
+        type="button"
+        class="theme-toggle btn btn-ghost"
+        (click)="toggleDarkMode()"
+        [attr.aria-pressed]="darkMode"
+        [attr.aria-label]="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (darkMode) {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span class="theme-label">Light</span>
+        } @else {
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span class="theme-label">Dark</span>
+        }
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <router-outlet />
+  </main>
 </div>
-<router-outlet />

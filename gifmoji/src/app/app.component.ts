@@ -1,29 +1,47 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, FormsModule],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'gifmoji';
+  title = 'Gifmoji';
   darkMode = false;
 
   toggleDarkMode() {
-    if (this.darkMode) {
-      document.body.classList.add('dark-mode');
-    } else {
-      document.body.classList.remove('dark-mode');
+    this.darkMode = !this.darkMode;
+    this.applyDarkMode();
+    try {
+      localStorage.setItem('gifmoji-theme', this.darkMode ? 'dark' : 'light');
+    } catch {
+      // ignore storage errors in restricted environments
     }
   }
 
   ngOnInit() {
-    // Ensure correct mode on reload
+    try {
+      const saved = localStorage.getItem('gifmoji-theme');
+      if (saved === 'dark') {
+        this.darkMode = true;
+      } else if (saved === 'light') {
+        this.darkMode = false;
+      } else if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
+        this.darkMode = true;
+      }
+    } catch {
+      // ignore storage/matchMedia errors
+    }
+    this.applyDarkMode();
+  }
+
+  private applyDarkMode() {
     if (this.darkMode) {
       document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
     }
   }
 }
