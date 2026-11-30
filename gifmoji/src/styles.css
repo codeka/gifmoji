@@ -270,11 +270,11 @@ select {
   transition: transform 0.2s ease;
 }
 
-.switch input:checked + .switch-slider {
+.switch input:checked+.switch-slider {
   background: var(--accent-primary);
 }
 
-.app-main > router-outlet + * {
+.app-main>router-outlet+* {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -345,6 +345,6 @@ select {
   justify-content: center;
 }
 
-.switch input:checked + .switch-slider::before {
+.switch input:checked+.switch-slider::before {
   transform: translateX(18px);
 }
