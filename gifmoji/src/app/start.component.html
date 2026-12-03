@@ -49,4 +49,123 @@
       Try with sample pinwheel
     </button>
   </div>
+
+  <div class="guide-sections">
+    <section class="guide-block" aria-labelledby="how-it-works-heading">
+      <h2 id="how-it-works-heading">How Gifmoji Works</h2>
+      <p class="section-intro">
+        Create custom animated Discord emotes, Slack reactions, and meme GIFs in three quick steps without
+        installing software or creating an account.
+      </p>
+      <div class="steps-grid">
+        <div class="card step-card">
+          <span class="step-num">1</span>
+          <h3>Upload or Paste Any Image</h3>
+          <p>
+            Drop a PNG, JPG, WebP, or GIF file, browse from your device, or press <kbd>Ctrl+V</kbd> to paste a
+            screenshot or copied emote directly from your clipboard.
+          </p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">2</span>
+          <h3>Customize Effects &amp; Chain Edits</h3>
+          <p>
+            Choose from 11 animations and sticker utilities, tune frame delay, speed, or colors in real time, and
+            use <strong>Use as input</strong> to stack multiple effects together.
+          </p>
+        </div>
+        <div class="card step-card">
+          <span class="step-num">3</span>
+          <h3>Download Instantly</h3>
+          <p>
+            Every frame is rendered privately on your own device using HTML5 Canvas and Web Workers. Download your
+            looping GIF or transparent PNG with one click.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-block" aria-labelledby="effects-heading">
+      <h2 id="effects-heading">Available Effects &amp; Sticker Tools</h2>
+      <p class="section-intro">
+        Mix and match classic community emoji animations with quick transparent-sticker cleanup tools.
+      </p>
+      <div class="effects-grid">
+        <div class="card effect-card">
+          <h3>Spinify</h3>
+          <p>Rotates your image smoothly in a continuous 360-degree loop.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Intensify</h3>
+          <p>Shakes your image rapidly in random directions for a high-energy vibrating GIF.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Petify</h3>
+          <p>Adds an animated patting hand on top while gently squishing your image.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Jamify</h3>
+          <p>Bounces your image side-to-side to the beat like a dancing party emoji.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Meltify</h3>
+          <p>Melts your image from top to bottom with falling sweat drops into a matching color puddle.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Lurkify</h3>
+          <p>Peeks your image back and forth from behind a brick wall.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Twirlify</h3>
+          <p>Spins your image horizontally like a 3D flipping coin.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Kungfuize</h3>
+          <p>Launches your image into a dramatic looping kung-fu punch and kick combo.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Old Man Yellify</h3>
+          <p>Places your image into the classic &ldquo;Old Man Yells at Cloud&rdquo; newspaper meme.</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Borderize</h3>
+          <p>Draws a solid sticker-style outline around opaque areas of a transparent image (exports PNG).</p>
+        </div>
+        <div class="card effect-card">
+          <h3>Background Cleanify</h3>
+          <p>Detects and clears solid backgrounds for transparent stickers, with click-to-fill for enclosed pockets (exports PNG).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Tips &amp; Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="card faq-item">
+          <h3>How do I remove a solid background before animating?</h3>
+          <p>
+            Open your image in the studio and pick <strong>Background Cleanify</strong> first. Gifmoji automatically
+            detects the outer background color, and you can click any trapped interior pockets (such as loops inside
+            letters or arms) to clear them too. Once it looks clean, click <strong>Use as input</strong> and apply any
+            animation effect on top.
+          </p>
+        </div>
+        <div class="card faq-item">
+          <h3>Are my images uploaded to a server?</h3>
+          <p>
+            No. All decoding, pixel cleanup, frame compositing, and GIF encoding happen locally inside your web
+            browser. Your images never leave your device.
+          </p>
+        </div>
+        <div class="card faq-item">
+          <h3>How can I keep GIF file sizes small for Discord or Slack?</h3>
+          <p>
+            Start with a compact or cropped image, and try lowering the number of frames or increasing frame skip on
+            effects that support them. Tight-cropped square images look sharper when scaled down to chat emoji sizes
+            and stay well below Discord&rsquo;s 256 KB upload limit.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
 </section>
